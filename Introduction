@@ -1,39 +1,49 @@
 Introduction
 
-What they do: Hugging Face is a website where people share AI models and datasets, and it also makes free, open-source tools (like the Transformers library) for downloading, training, and running those models.
+What they do: Hugging Face is a website where people share AI models and datasets, and it also makes free, 
+open-source tools (like the Transformers library) for downloading, training, and running those models.
+Example of libraries: Transformers, datasets, tokenizers, accelerate, PEFT, Optimum, Smolagents, diffusers.
 
-Analogy: It's like GitHub or an app store, but for AI. Instead of building a model from scratch, you go there, pick one that someone else already built, and use it in a few lines of code. It's like downloading a ready-made Aspen Plus template instead of building the flowsheet yourself.
+Analogy: It's like GitHub or an app store, but for AI. 
+Instead of building a model from scratch, you go there, pick one that someone else already built, and use it in a few lines of code. 
+It's like downloading a ready-made Aspen Plus template instead of building the flowsheet yourself.
 
 Why it's useful:
-
 It saves time and computing cost, because you start from a model that already exists.
 It's open, so researchers and small teams can use the same tools as big companies.
 It has models for text, images, translation (including 200 languages), and mor
 
 
-Deeplearning framework: PyTorch, Keras, Tensorflow
+Deeplearning framework
+A deep learning framework is a toolbox for building and training neural networks. 
+Without one, you'd have to code the math (gradients, matrix operations, GPU handling) yourself.
 
-A deep learning framework is a toolbox for building and training neural networks. Without one, you'd have to code the math (gradients, matrix operations, GPU handling) yourself.
-
-Analogy: Think of building a house. The framework is the set of tools and ready-made parts (bricks, doors, windows). You focus on the design, not on making every brick.
+Analogy: Think of building a house. 
+The framework is the set of tools and ready-made parts (bricks, doors, windows). You focus on the design, not on making every brick.
 
 The three frameworks:
-
 TensorFlow (Google): A full system for building, training, and deploying models. It's strong for production, such as apps, servers, and phones.
-Keras: A simple, beginner-friendly layer on top of TensorFlow. You build a model in a few lines, like stacking Lego blocks.
+Keras: A simple, beginner-friendlNLP (Natural Language Processing) is the broader field focused on enabling computers to understand, interpret, and generate human languagey layer on top of TensorFlow. You build a model in a few lines, like stacking Lego blocks.
 PyTorch (Meta): Flexible and feels like normal Python, so it's easy to debug. It's the most popular in research, and Hugging Face mostly uses it.
 
 Analogy:
 
-Library: A toolbox. You decide what to build and how.
-Framework: A house with the walls and layout already fixed. You choose the furniture and paint.
-Framework: the structure is decided, you play inside it.
-Library: you decide the structure, and use the tools when needed
-
-
+Library: A toolbox. You decide what to build and how.You decide the structure, and use the tools when needed
+Framework: A house with the walls and layout already fixed. You choose the furniture and paint.The structure is decided, you play inside it.
 In short, with a library you're in control, and with a framework the structure is already decided for you.
 
-Hugging face: Ecosystem, libraries, model--how to connect. ML engineer
+Difference between NLP and LLM
+NLP (Natural Language Processing) is the broader field focused on enabling computers to understand, interpret, and generate human language. The field of teaching computers to understand and work with human language.
+LLMs (Large Language Models) are a powerful subset of NLP models characterized by their massive size, extensive training data, and ability to perform a wide range of language tasks with minimal task-specific training.
+A big AI model, trained on huge amounts of text, that can read, write, and answer in human language.
 
+Common NLP tasks: Generating text, extracting answer, classifying words and sentences
+Characteristics of LLM: Scale, general capabilities, In-context learning, Emergent abilites.
+
+Why language processing challenging?
+Computers don’t process information in the same way as humans. For example, when we read the sentence “I am hungry,” we can easily understand its meaning.
+Similarly, given two sentences such as “I am hungry” and “I am sad,” we’re able to easily determine how similar they are. For machine learning (ML) models, such tasks are more difficult. 
+The text needs to be processed in a way that enables the model to learn from it. And because language is complex, we need to think carefully about how this processing must be done.
+and there has been a lot of research done on how to represent text. Even with the advances in LLMs, many fundamental challenges remain. These include understanding ambiguity, cultural context, sarcasm, and humor.
 
 
