@@ -1,0 +1,39 @@
+Introduction
+
+What they do: Hugging Face is a website where people share AI models and datasets, and it also makes free, open-source tools (like the Transformers library) for downloading, training, and running those models.
+
+Analogy: It's like GitHub or an app store, but for AI. Instead of building a model from scratch, you go there, pick one that someone else already built, and use it in a few lines of code. It's like downloading a ready-made Aspen Plus template instead of building the flowsheet yourself.
+
+Why it's useful:
+
+It saves time and computing cost, because you start from a model that already exists.
+It's open, so researchers and small teams can use the same tools as big companies.
+It has models for text, images, translation (including 200 languages), and mor
+
+
+Deeplearning framework: PyTorch, Keras, Tensorflow
+
+A deep learning framework is a toolbox for building and training neural networks. Without one, you'd have to code the math (gradients, matrix operations, GPU handling) yourself.
+
+Analogy: Think of building a house. The framework is the set of tools and ready-made parts (bricks, doors, windows). You focus on the design, not on making every brick.
+
+The three frameworks:
+
+TensorFlow (Google): A full system for building, training, and deploying models. It's strong for production, such as apps, servers, and phones.
+Keras: A simple, beginner-friendly layer on top of TensorFlow. You build a model in a few lines, like stacking Lego blocks.
+PyTorch (Meta): Flexible and feels like normal Python, so it's easy to debug. It's the most popular in research, and Hugging Face mostly uses it.
+
+Analogy:
+
+Library: A toolbox. You decide what to build and how.
+Framework: A house with the walls and layout already fixed. You choose the furniture and paint.
+Framework: the structure is decided, you play inside it.
+Library: you decide the structure, and use the tools when needed
+
+
+In short, with a library you're in control, and with a framework the structure is already decided for you.
+
+Hugging face: Ecosystem, libraries, model--how to connect. ML engineer
+
+
+
