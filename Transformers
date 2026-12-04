@@ -60,7 +60,13 @@ Mask2Former for image segmentation
 GLPN for depth estimation
 BERT for NLP tasks like text classification, token classification and question answering that use an encoder
 GPT2 for NLP tasks like text generation that use a decoder
-BART for NLP tasks like summarization and translation that use an encoder-decoder
+BART for NLP tasks like summarization and translation that use an encoder-decoder.
+
+
+In Transformers, what can they do? Natural language processing (NLP), speech and audio, computer vision tasks, and some important applications of them.
+
+
+
 
 
 
