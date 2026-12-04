@@ -1,0 +1,24 @@
+Transformers
+
+Transformer models are used to solve all kinds of tasks across different modalities, including natural language processing (NLP), computer vision, audio processing, and more.
+
+The 🤗 Transformers library provides the functionality to create and use those shared models.
+
+Pipeline supports " Text classification, zero-shot classification, Text generation, Text completion, Token classification, Question answering, Summarization, Translation"
+
+The pipeline() function supports multiple modalities, allowing you to work with text, images, audio, and even multimodal tasks.
+Text pipelines: text-generation, text-classification, summarization, translation, zero-shot-classification, feature-extraction
+Image pipelines: image to text, image-classification, object-detection
+Audio pipelines: automatic-speech-recogntion, audio-classification, text-to-speech
+Multimodal pipelines: image-text-to-text
+
+Zero-shot classification:We’ll start by tackling a more challenging task where we need to classify texts that haven’t been labelled. 
+This is a common scenario in real-world projects because annotating text is usually time-consuming and requires domain expertise.
+
+One powerful application of Transformer models is their ability to combine and process data from multiple sources. Whats inside a pipeline() function and how to customize its behavior.
+
+Broadly, they can be grouped into three categories:
+GPT-like (also called auto-regressive Transformer models)
+BERT-like (also called auto-encoding Transformer models)
+T5-like (also called sequence-to-sequence Transformer models)
+
