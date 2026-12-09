@@ -65,7 +65,8 @@ BART for NLP tasks like summarization and translation that use an encoder-decode
 
 In Transformers, what can they do? Natural language processing (NLP), speech and audio, computer vision tasks, and some important applications of them.
 
-
+git log --all --date=local --pretty=format:"%h %ad %d %s"
+git reflog --date=local
 
 
 
