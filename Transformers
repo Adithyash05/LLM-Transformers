@@ -31,11 +31,20 @@ Sharing the trained weights and building on top of already trained weights reduc
 
 So taking pretrained model and then doing fine tuning according to the specific task is great way to do.
 
+Modern LLMs are typically trained in two phases:
+Pretraining: The model learns to predict the next token on vast amounts of text data
+Instruction tuning: The model is fine-tuned to follow instructions and generate helpful responses
+
 Transformer architecture:
 
 Encoder:Bidirectional, Self-attention. Good for tasks that require understanding of the input.Example-Sentence classification, Named Entity recognition.
+Examples: BERT, DistilBERT, ModernBERT
+
 Decoder: Uni-dorectional, Auto-regressive, Masked self attention. Good for generative tasks such as text generation.
+Examples: Hugging face SmolLM series, Meta's Llama series, Google's Gemma series, Deepseek's V3
+
 Encoder-Decoder: Good for generative tasks that require an input, such as translation or summarization.
+Examples: BART, mBART, Marian, T5
 
 Encoder: Encoder (left): The encoder receives an input and builds a representation of it (its features).
 This means that the model is optimized to acquire understanding from the input.
@@ -52,7 +61,7 @@ Model: This is an umbrella term that isn’t as precise as “architecture” or
 Before diving into specific architectural variants, it’s helpful to understand that most tasks follow a similar pattern: input data is processed through a model, and the output is interpreted for a specific task.
 The differences lie in how the data is prepared, what model architecture variant is used, and how the output is processed
 
-Some basic models: 
+Some basic models-Modalities beyond text: 
 Wav2Vec2 for audio classification and automatic speech recognition (ASR)
 Vision Transformer (ViT) and ConvNeXT for image classification
 DETR for object detection
@@ -65,9 +74,44 @@ BART for NLP tasks like summarization and translation that use an encoder-decode
 
 In Transformers, what can they do? Natural language processing (NLP), speech and audio, computer vision tasks, and some important applications of them.
 
-git log --all --date=local --pretty=format:"%h %ad %d %s"
-git reflog --date=local
+How language models work?
+Two main appraches: Masked language modeling (MLM-BERT) and Causal language mdoeling (CLM-GPT) .
 
+Transofrmer architectures : Encoder, Decoder and Encoder-Decoder(sequence-to-sequence models)
+Modern decoder-based LLMs have demonstrated impressive capabilities:
+
+Capability	Description	Example
+Text generation	- Creating coherent and contextually relevant text	-Writing essays, stories, or emails
+Summarization	-Condensing long documents into shorter versions	-Creating executive summaries of reports
+Translation	-Converting text between languages-	Translating English to Spanish
+Question answering	-Providing answers to factual questions	-“What is the capital of France?”
+Code generation	-Writing or completing code snippets-	Creating a function based on a description
+Reasoning-	Working through problems step by step-	Solving math problems or logical puzzles
+Few-shot learning	-Learning from a few examples in the prompt-	Classifying text after seeing just 2-3 examples
+
+
+Choosing the right architecture
+When working on a specific NLP task, how do you decide which architecture to use? Here’s a quick guide:
+
+Task	Suggested Architecture	Examples
+Text classification (sentiment, topic)	-Encoder	-BERT, RoBERTa
+Text generation (creative writing)	-Decoder	-GPT, LLaMA
+Translation	Encoder-Decoder-	T5, BART
+Summarization	Encoder-Decoder-	BART, T5
+Named entity recognition	-Encoder	-BERT, RoBERTa
+Question answering (extractive)	-Encoder-	BERT, RoBERTa
+Question answering (generative)	-Encoder-Decoder or Decoder-	T5, GPT
+Conversational AI	-Decoder	-GPT, LLaMA
+
+The evolution of LLMs
+Attention mechanisms
+Most transformer models use full attention in the sense that the attention matrix is square. It can be a big computational bottleneck when you have long texts.
+Longformer(Local attention) and reformer(LSH attention) are models that try to be more efficient and use a sparse version of the attention matrix to speed up training.
+
+LSH attention is Locality-Sensitive Hashing attention.
+Hash key (or hash value) is a unique, fixed-length digital fingerprint generated from a piece of data.
+Encoding is translating raw data into numbers so a computer can read it.
+Embeddings are smart number lists that capture the actual meaning and context of that data.
 
 
 
