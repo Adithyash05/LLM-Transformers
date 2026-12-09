@@ -1,1 +1,31 @@
 Inference is the process of using a trained AI model to make predictions, generate answers, or solve problems on new, real-world data.
+LLM leverage probabilities from billions of parameters to generate coherent and contectually relevant text. Attention is what makes modern LLM coherent and contextaware.
+
+Context length- Maximum number of tokens an LLM can process at once.
+Limitations: Constrained by model architecture, computational resources, and input complexity. Different models are designed with varying context lengths to balance capability and efficiency.
+
+Give special attention to PROMPT: Structuring input to guide LLM generation toward desired output.
+
+Inference consists of two phases: Prefill phase and decode phase
+
+Prefill phase: Tokenization, embedding conversion, and initial processing
+Decode phase:Autor regressive text generation, involving attention computation, probability calcualtion, token selection, and continuation check.
+
+Logits are the raw, unnormalized scores a machine learning model gives to possible outcomes before turning them into probabilities
+Tokenization is the process of breaking raw text into smaller, standardized chunks called tokens so a machine learning model can read and process it as numbers.
+Tokenization is the action (the process of chopping text into pieces and turning them into numbers). 
+Tokenizer is the tool (the program or dictionary) that actually does the work.
+
+Sampling strategies: Token selection-From raw logits to token choices, involving temperature control(>1--means more random and creative response), top-p sampling, top-k filtering.
+Managing repetition- presence and frequency penalties to keep output fresh. Goal is to encourage new vocabulary.
+Controlling generation length: Token limits, stop sequences, and end-of-sequence detection.Goal is to get output is appropriately sized and focused.
+
+
+Other approach Bean search: Holistic approach, process(keep best sequence), trade -off
+
+Practical challenges: Key metrics, context length challenge, Key value (KV) cache optimization(improves speed).
+
+Takeaway: Experiment, to find the best approaches for your use cases.
+
+Bias and limitations: When you use these tools, you therefore need to keep in the back of your mind that the original model you are using could very easily generate sexist, racist, or homophobic content. 
+Fine-tuning the model on your data won’t make this intrinsic bias disappear.
