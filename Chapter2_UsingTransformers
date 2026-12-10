@@ -1,0 +1,90 @@
+Introduction
+
+Parameters in AI training
+Internal Model Parameters (Learned by the AI)
+
+These are the numerical values inside the model that get adjusted automatically as it studies training data. Once training finishes, these values are saved and make up the "brain" of the model.
+• Weights. Numbers that determine how strongly one piece of data influences the output. Example: In a model predicting house prices, the "square footage" feature gets a high positive weight, while "distance to a noisy highway" gets a negative weight.
+• Biases. Constant offset values added to a neuron's calculation to help the model shift its predictions up or down. Example: A baseline starting price for any house in a given city before factoring in bedrooms or square footage.
+• Embedding Vectors. Lists of numbers that represent words, images, or items as coordinates on a map. Example: In a language model, the learned coordinates for "king" and "queen" end up very close together because they appear in similar contexts.
+• Convolutional Filters (Kernels). Small grids of numbers used in computer vision models to detect visual patterns like edges, textures, or shapes in an image.
+
+2. Hyperparameters (Set by Humans)
+
+These are the configuration dials engineers set before starting a training run to control how fast and effectively the model learns.
+• Learning Rate. Controls how big of a step the model takes when updating its weights after making a mistake (e.g., 0.001). Too high, and the model overshoots the right answer; too low, and training takes forever.
+• Batch Size. The number of training examples the model looks at before updating its internal weights (e.g., 32, 64, or 512 images at a time).
+• Epochs. The number of times the training algorithm will work through the entire training dataset from start to finish (e.g., 10 or 50 epochs).
+• Architecture Dimensions. Structural choices such as the number of hidden layers in a neural network, the number of trees in a Random Forest, or the dropout rate (randomly turning off a percentage of neurons, like 20%, during training to prevent memorization).
+
+Encoding is the mechanical translation of raw text into discrete integers using a tokenizer's vocabulary. At this stage, the numbers are just labels—they hold zero meaning about how words relate to each other.
+Embedding takes those basic ID numbers and converts each one into a long list of decimal numbers (called a vector). During training, the AI adjusts these numbers so words with similar meanings end up with similar number patterns.
+
+In Masked modeling, random words in a sentence are hidden with a [MASK] token, and the AI has to guess the missing words using clues from both the left and the right sides of the sentence.
+In Causal modeling, the AI reads text strictly from left to right and tries to predict the very next word. It is completely blocked ("masked") from peeking ahead at future words—hence the name causal (past words cause future predictions).
+
+Transformer models are very large as they use billions of parameters. So transformer library was created by hugging face where users can download any model and fine tune them for specific tasks.
+Transformer library (Ease of use, Flexibility, Simplicity)
+
+What happens inside the pipeline fucntion?
+
+Pipeline consists of three stages--Tokenizer, Model, Post processing
+Raw text into numbers by tokenizer and send to model
+Model receives the input and outputs logits
+Post processing steps transforms those logits into labels and scores.
+
+Tokens are the basic building blocks of text that an AI model reads and processes. 
+Because computers only understand numbers, a tool called a tokenizer breaks raw text down into small chunks (tokens) and assigns each one a unique ID number.
+
+Padding and truncation are data formatting techniques used to make all text inputs the exact same length before feeding them into an AI model.
+Padding (Making short sequences longer)
+Truncation (Making long sequences shorter)
+
+Raw text to tokens to special tokens ([CLS] stands for Classification (or Classify), and [SEP] stands for Separator (or Separate))  to Input ID's
+
+To load a tokenizer(raw text to numbers), the transformers library provides the AutoTokenizer API.
+And for model(input ID to logits) --AutoModel API
+Post processing --Logits to probabilities--apply a softmax layer function.
+
+
+How to instantiate the model?
+To "instantiate a model" means to create a live, usable copy of an AI model in your computer's memory from its code blueprint.
+In programming, a model's code (its class definition) is just a blueprint describing its layers and structure—like architectural plans for a house. Instantiating is the step where you actually build the house in your computer's RAM or GPU so you can train it or feed data into it.
+
+What Happens When You Instantiate a Model?
+
+1. Memory Allocation: Your computer reserves space in RAM or GPU memory to hold the model's layers and millions of numbers (weights).
+2. Loading Weights: Depending on how you instantiate it, the model either starts with:
+	• Random weights (a blank slate ready to be trained from scratch), or
+	• Pre-trained weights (loading a saved file of already-learned knowledge, like BERT or Llama).
+3. Ready for Action: You get a variable (an object or instance) in your code that you can now pass tokens into to get predictions.
+
+Example
+from transformers import AutoModel
+# 1. Defining/Importing (The Blueprint)
+# AutoModel knows how to build the architecture, but nothing is loaded yet.
+# 2. Instantiating (Building the live model in memory)
+model = AutoModel.from_pretrained("bert-base-uncased")
+print(type(bert_model))
+
+# Now 'model' is an active instance ready to process text!
+
+Configuration file and Model file
+Side-by-Side Comparison
+
+Feature	-Config File (config.json)	-Model File (.safetensors / .bin)
+Role	-Defines the structure (blueprint)	---Stores the knowledge (weights)
+File Size	Tiny -(~1 KB – 50 KB)	---Huge (~100 MB – 100+ GB)
+Format	-Plain text (JSON) — easy to read/edit	---Binary data — not human-readable
+When Used	-First, to instantiate the empty model	---Second, to fill the model with learned values
+
+
+How They Work Together in Code
+
+When you run a command like AutoModel.from_pretrained("bert-base-uncased"):
+1. Your computer reads config.json first to build the exact right number of layers in memory.
+2. It then opens model.safetensors and pours the saved weights into those layers. (If the shapes in the model file don't match the blueprint in the config file, your code will throw a size-mismatch error.)
+
+
+The AutoConfig API allows you to instantiate the configuration of a pretrained model from any checkpoint.
+
